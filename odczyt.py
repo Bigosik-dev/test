@@ -1,11 +1,10 @@
-import json
-slownik = {"marka": "Fiat", "rok": 2010}
+import xml.etree.ElementTree as ET
 
-with open("uczen.json", "w", encoding="utf8") as plik:
-    json.dump(slownik, plik, ensure_ascii=False, indent=4)
+root = ET.Element("miasta")
+miasto = ET.SubElement(root, "miasto")
+miasto.text = "Warszawa"
 
-with open("uczen.json", "r", encoding="utf8") as plik:
-    dane = json.load(plik)
+ET.ElementTree(root).write("miasta.xml", encoding="utf-8")
 
-print(dane.get("marka"))
-    
+wynik = ET.parse("miasta.xml").getroot()
+print(wynik.find("miasto").text)
