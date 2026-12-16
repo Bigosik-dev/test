@@ -1,17 +1,11 @@
-import csv
+import json
+slownik = {"marka": "Fiat", "rok": 2010}
 
-with open("oceny.csv", "w", newline="", encoding="utf8") as plik:
-    oceny = csv.writer(plik)
-    oceny.writerow(["przedmiot", "ocena"])
-    oceny.writerows([["Mat", 2], ["Pol", 3], ["Fiz", 6]])
+with open("uczen.json", "w", encoding="utf8") as plik:
+    json.dump(slownik, plik, ensure_ascii=False, indent=4)
 
+with open("uczen.json", "r", encoding="utf8") as plik:
+    dane = json.load(plik)
 
-with open("oceny.csv", "r", newline="", encoding="utf8") as plik:
-    oceny = csv.reader(plik)
-    suma = 0
-    ilosc = 0
-    for wiersz in csv.DictReader(plik):
-        ilosc += 1
-        suma += int(wiersz["ocena"])
-
-    print("Średnia:", suma/ilosc)
+print(dane.get("marka"))
+    
