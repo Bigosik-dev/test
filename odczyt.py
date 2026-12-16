@@ -1,10 +1,16 @@
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as XML
 
-root = ET.Element("miasta")
-miasto = ET.SubElement(root, "miasto")
-miasto.text = "Warszawa"
+filmy = XML.Element("filmy")
+film = XML.SubElement(filmy, "film", rok="1999")
+film.text = "MAtric"
+film = XML.SubElement(filmy, "film", rok="1999")
+film.text = "MAtric"
+film = XML.SubElement(filmy, "film", rok="2002")
+film.text = "MAtric"
+XML.ElementTree(filmy).write("filmy.xml", encoding="utf8")
 
-ET.ElementTree(root).write("miasta.xml", encoding="utf-8")
+dane = XML.parse("filmy.xml").getroot().findall("film")
 
-wynik = ET.parse("miasta.xml").getroot()
-print(wynik.find("miasto").text)
+for film in dane:
+    if int(film.attrib["rok"]) > 2000:
+        print(film.text)
